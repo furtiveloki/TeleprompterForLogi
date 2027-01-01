@@ -66,6 +66,11 @@ Details:
 - Infrastructure is `internal sealed`; SDK-facing action classes are `public`.
 - Async: `ConfigureAwait(false)`, fire-and-forget as `_ = ...`, exception filters on specific types.
 - `// VERIFY:` marks assumptions not yet confirmed against OBS or the SDK.
+- Habits that keep CodeQL quiet, because the build's own analysers don't check them, in tests too:
+  - `Path.Join`, not `Path.Combine`, which drops the earlier parts if a later one is an absolute path.
+  - No `==` or `!=` on a `Double`. Use `Double.IsInteger`, a range, or compare whole records.
+  - Put anything disposable in a `using` block, even when the test also calls `Dispose` itself.
+  - Give a class its own `ToString` before turning it into text, and leave secrets out of it.
 - Comments explain why, not what.
 
 ## Architecture
@@ -126,6 +131,7 @@ Details:
   - `PluginApi.dll` isn't on NuGet, so CI silently installs Logi Options+ from Logitech's download and checks its Authenticode signature before building.
   - The Options+ install and the package-contents check are local composite actions in `.github/actions/`, shared with `release.yml`.
 - `.github/workflows/codeql.yml`, checks `Analyze (csharp)` and `Analyze (actions)`: scans the C# source and the workflows on every push and PR to main and weekly, with `build-mode: none`, so it needs no `PluginApi.dll`.
+  - The checks pass even when there are warnings or notes, so look for alerts after a push: `gh api "repos/furtiveloki/TeleprompterForLogi/code-scanning/alerts?state=open"`.
 - `.github/workflows/markdown-lint.yml`, check `rumdl`.
 - `.github/workflows/release.yml`: runs on `vX.Y.Z` tags only (see "Commands").
 - Actions are pinned to commit SHAs. Dependabot (`.github/dependabot.yml`) raises:
