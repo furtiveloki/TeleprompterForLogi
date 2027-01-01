@@ -6,7 +6,7 @@ Thanks for helping. Bug reports and feature ideas go in [Issues](https://github.
 
 1. Fork the repository and clone your fork.
 2. Run `git config core.hooksPath .githooks` once.
-3. Build, test and lint with the commands in the "Commands" table in [AGENTS.md](AGENTS.md). Note that `dotnet build` deploys the plugin to your local Logi Plugin Service; the table gives a compile-only alternative.
+3. Build, test and lint with the commands in the "Commands" table in [AGENTS.md](AGENTS.md). Note that `dotnet build` deploys the plugin to your local Logi Plugin Service; the table gives a compile-only alternative. The plugin stays switched off until you turn on developer mode, which is in the same table.
 4. Write a failing test first for new logic or a bug fix, then the code.
 5. Use [Conventional Commits](https://www.conventionalcommits.org/) for commit messages, for example `fix(obs): reconnect after OBS restarts`.
 6. Update `README.md` and `CHANGELOG.md` (under Unreleased) when users would notice the change.

@@ -19,6 +19,7 @@ Run from the repo root.
 | Dependency audit | `dotnet list src/TeleprompterForLogiPlugin.csproj package --vulnerable --include-transitive`, and the same for `tests/TeleprompterForLogiPlugin.Tests` | None |
 | Secret scan | `gitleaks git --redact` | None |
 | Hooks (once per clone) | `git config core.hooksPath .githooks` | None |
+| Allow development builds (once per computer) | `logiplugintool devmode set true` | Turns off the signature check for all plugins; some may need a Logi Plugin Service restart to reload |
 | Package | `dotnet tool restore`, then `dotnet logiplugintool pack ./bin/Release ./TeleprompterForLogi.lplug4` | None outside the repo |
 | Install | `dotnet logiplugintool install ./TeleprompterForLogi.lplug4` | Installs the package into Logi Plugin Service |
 | Redraw the plugin icon | `pwsh tools/make-icon.ps1` (Windows) | Overwrites `src/package/metadata/Icon256x256.png` |
@@ -93,7 +94,8 @@ Details:
 - Use the `logi-sdk` skill (from the `logi-actions-sdk` plugin); it searches a local copy of the SDK docs.
 - `pluginFolderWin`/`pluginFolderMac` in `LoupedeckPackage.yaml` must match the build output folder (`bin/`), or the plugin won't load.
 - `minimumLoupedeckVersion` must be 6.4 or later for a .NET 10 plugin (Logitech's Plugin Structure page).
-- Logi Plugin Service can load a plugin but keep it switched off: its log line then says `enabled 'False'`. This happened to the first development build (service 6.5.0), after `Plugin package verification failed`. Plugins that were already in use log that failure too, but stay on. VERIFY: whether developer mode (`logiplugintool devmode set true`) is what lets a new, unverified plugin switch on.
+- Development builds aren't signed, so Logi Plugin Service 6.5 loads them switched off (`enabled 'False'` in the plugin's log) unless developer mode is on. Turn it on with `logiplugintool devmode set true`, which turns off the signature check for every plugin. It needs LogiPluginTool 6.5 or later. `Plugin package verification failed` is still logged, and is harmless with developer mode on.
+- Run `devmode` with the global tool (`dotnet tool update --global LogiPluginTool`). Through `dotnet logiplugintool` it got no response from the service, with the same version (checked with 6.5.0).
 - `supportedDevices` names must exist in `Loupedeck.DeviceType` (MX Creative Console is `LoupedeckExtendedFamily`).
 
 ## Where to look
