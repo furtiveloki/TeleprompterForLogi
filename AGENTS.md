@@ -93,7 +93,7 @@ Details:
 - Use the `logi-sdk` skill (from the `logi-actions-sdk` plugin); it searches a local copy of the SDK docs.
 - `pluginFolderWin`/`pluginFolderMac` in `LoupedeckPackage.yaml` must match the build output folder (`bin/`), or the plugin won't load.
 - `minimumLoupedeckVersion` must be 6.4 or later for a .NET 10 plugin (Logitech's Plugin Structure page).
-- Logi Plugin Service can load a plugin but keep it switched off: its log line then says `enabled 'False'`, and `Load()` isn't expected to run. `Plugin package verification failed` in the same log is not the cause: plugins that work log it too (seen with service 6.5.0).
+- Logi Plugin Service can load a plugin but keep it switched off: its log line then says `enabled 'False'`. This happened to the first development build (service 6.5.0), after `Plugin package verification failed`. Plugins that were already in use log that failure too, but stay on. VERIFY: whether developer mode (`logiplugintool devmode set true`) is what lets a new, unverified plugin switch on.
 - `supportedDevices` names must exist in `Loupedeck.DeviceType` (MX Creative Console is `LoupedeckExtendedFamily`).
 
 ## Where to look
