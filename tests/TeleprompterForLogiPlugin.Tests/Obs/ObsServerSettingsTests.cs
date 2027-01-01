@@ -41,6 +41,6 @@ namespace Loupedeck.TeleprompterForLogiPlugin.Tests.Obs
 
         [Fact]
         public void NeverShowsThePasswordAsText() =>
-            Assert.DoesNotContain("secret", ObsServerSettings.Parse("""{"server_enabled":true,"server_port":4455,"server_password":"secret"}""").ToString());
+            Assert.Equal("port 4455, server on", ObsServerSettings.Parse("""{"server_enabled":true,"server_port":4455,"server_password":"secret"}""").ToString());
     }
 }

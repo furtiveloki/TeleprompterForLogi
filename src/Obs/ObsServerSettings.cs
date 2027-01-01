@@ -27,6 +27,8 @@ namespace Loupedeck.TeleprompterForLogiPlugin.Obs
 
         public String Password { get; }
 
+        public override String ToString() => $"port {this.Port}, server {(this.Enabled ? "on" : "off")}";
+
         /// <summary>Returns null if the file is missing or can't be used.</summary>
         public static ObsServerSettings Read(String path)
         {
