@@ -1,0 +1,22 @@
+type: plugin4
+name: TeleprompterForLogi
+displayName: OBS Teleprompter
+version: 0.1.0
+author: Furtive Loki
+copyright: Copyright (c) 2027 Furtive Loki
+description: Control the Teleprompter source in OBS Studio. Scroll by hand, change the speed, pause, and jump back.
+
+# Names are Loupedeck.DeviceType values; check with `logiplugintool verify` after packing.
+supportedDevices:
+  - LoupedeckCtFamily        # Loupedeck CT, Live, Live S
+  - LoupedeckExtendedFamily  # Logitech MX Creative Console (Keypad, Dialpad)
+
+pluginFileName: TeleprompterForLogiPlugin.dll
+pluginFolderWin: bin/
+pluginFolderMac: bin/
+
+license: MIT
+licenseUrl: https://opensource.org/licenses/MIT
+
+supportPageUrl: https://github.com/furtiveloki/TeleprompterForLogi/issues
+homePageUrl: https://github.com/furtiveloki/TeleprompterForLogi
