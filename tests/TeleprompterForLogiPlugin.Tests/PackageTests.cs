@@ -33,6 +33,14 @@ namespace Loupedeck.TeleprompterForLogiPlugin.Tests
         [InlineData("pluginFolderMac")]
         public void PluginFolderIsTheBuildOutput(String key) => Assert.Equal("bin/", ManifestValue(key));
 
+        // Logitech's Plugin Structure page says plugins built with .NET 10 need 6.4 or higher
+        [Fact]
+        public void AsksForAServiceThatRunsNet10()
+        {
+            Assert.Equal("net10.0", ProjectValue("TargetFramework"));
+            Assert.True(Version.TryParse(ManifestValue("minimumLoupedeckVersion"), out var minimum) && minimum >= new Version(6, 4));
+        }
+
         [Fact]
         public void HasAnIcon() => Assert.True(File.Exists(Path.Combine(Root, "src", "package", "metadata", "Icon256x256.png")));
 

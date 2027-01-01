@@ -15,6 +15,9 @@ pluginFileName: TeleprompterForLogiPlugin.dll
 pluginFolderWin: bin/
 pluginFolderMac: bin/
 
+# .NET 10 plugins need Logi Plugin Service 6.4 or later
+minimumLoupedeckVersion: 6.4
+
 license: MIT
 licenseUrl: https://opensource.org/licenses/MIT
 
