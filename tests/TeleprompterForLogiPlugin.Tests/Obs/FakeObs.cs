@@ -77,7 +77,7 @@ namespace Loupedeck.TeleprompterForLogiPlugin.Tests.Obs
 
         private void Receive(Socket socket, String json)
         {
-            var message = JsonDocument.Parse(json).RootElement;
+            var message = JsonElement.Parse(json);
             lock (this._gate)
             {
                 this.Received.Add(message);
