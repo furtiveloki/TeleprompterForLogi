@@ -187,7 +187,7 @@ namespace Loupedeck.TeleprompterForLogiPlugin.Tests.Obs
                 }
                 this._obs.Raise("InputSettingsChanged", """{"inputUuid":"one","inputSettings":{"speed":70}}""");
 
-                await Until(() => client.State.Teleprompters[0].Speed == 70);
+                await Until(() => client.State.Teleprompters[0].Speed > before.Teleprompters[0].Speed);
                 Assert.Equal(before.Teleprompters[0] with { Speed = 70 }, Assert.Single(client.State.Teleprompters));
                 Assert.Equal(1, this._obs.Connections);
             }
@@ -244,15 +244,17 @@ namespace Loupedeck.TeleprompterForLogiPlugin.Tests.Obs
         [Fact]
         public async Task StopsWhenDisposed()
         {
-            var client = this.Start();
-            await Until(() => client.State.Status == ObsStatus.Ready);
-            client.Dispose();
-            client.Dispose();
-            var connections = this._obs.Connections;
-            await Task.Delay(100, TestContext.Current.CancellationToken);
+            // The end of the using block disposes it again, which must be harmless
+            using (var client = this.Start())
+            {
+                await Until(() => client.State.Status == ObsStatus.Ready);
+                client.Dispose();
+                var connections = this._obs.Connections;
+                await Task.Delay(100, TestContext.Current.CancellationToken);
 
-            Assert.Equal(connections, this._obs.Connections);
-            Assert.False(client.TrySend("TriggerHotkeyByName", []));
+                Assert.Equal(connections, this._obs.Connections);
+                Assert.False(client.TrySend("TriggerHotkeyByName", []));
+            }
         }
 
         private ObsClient Start(TimeSpan? loginRetry = null, TimeSpan? loginTimeout = null)
