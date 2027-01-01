@@ -50,7 +50,7 @@ They control every Teleprompter source at once, as the script's hotkeys do.
 
 ## Steps
 
-1. Connection: login, reconnecting and teleprompter state, tested against a fake OBS.
+1. Done: connection, with login, reconnecting and teleprompter state, tested against a fake OBS.
 2. Buttons.
 3. Dials, grouping fast turns together.
 4. Testing on both devices.

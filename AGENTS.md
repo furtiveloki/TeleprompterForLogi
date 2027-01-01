@@ -69,9 +69,14 @@ Details:
 
 ## Architecture
 
-- `src/TeleprompterForLogiPlugin.cs`: plugin root. A universal plugin, so it works whichever application is in front.
+- `src/TeleprompterForLogiPlugin.cs`: plugin root. A universal plugin, so it works whichever application is in front. Owns the one `ObsClient`, and shows its status.
+- `src/Obs/`: everything about OBS, with no SDK types except `PluginLog`.
+  - `ObsClient`: keeps trying to connect, and holds the latest `ObsState`, a snapshot that is safe to read from any thread. `TrySend` queues a request without waiting.
+  - `ObsSession`: one connection. One loop handles every message in turn, so replies and events can't overwrite each other out of order.
+  - `ObsSocket`: the real websocket, behind `IObsSocket`. Tests use `FakeObs`.
+  - `ObsServerSettings`: the port and password, from OBS's own settings file.
 - `tests/TeleprompterForLogiPlugin.Tests/PackageTests.cs`: checks the manifest against the project, because mistakes there stop the plugin loading without an error.
-- The OBS connection, buttons and dials aren't built yet: see `docs/plan.md`.
+- The buttons and dials aren't built yet: see `docs/plan.md`.
 
 ## OBS facts
 
@@ -81,6 +86,7 @@ Details:
 - Jump Back and Return to Top are `TriggerHotkeyByName` with `teleprompter_back` and `teleprompter_top`.
 - OBS sends `InputSettingsChanged` when a hotkey changes the speed or pauses (checked with OBS 33.0.3).
 - Just after starting, OBS accepts connections but answers requests with code 207 (not ready). Try again shortly after (checked with OBS 33.0.3).
+- OBS says requests made while the scene collection is changing can crash it, so nothing is sent between `CurrentSceneCollectionChanging` and `CurrentSceneCollectionChanged`.
 
 ## SDK notes
 
