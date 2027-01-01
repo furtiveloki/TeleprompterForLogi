@@ -37,7 +37,7 @@ namespace Loupedeck.TeleprompterForLogiPlugin.Tests.Obs
         public void RejectsSettingsItCannotUse(String json) => Assert.Null(ObsServerSettings.Parse(json));
 
         [Fact]
-        public void MissingFileMeansNoSettings() => Assert.Null(ObsServerSettings.Read(Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"))));
+        public void MissingFileMeansNoSettings() => Assert.Null(ObsServerSettings.Read(Path.Join(Path.GetTempPath(), Guid.NewGuid().ToString("N"))));
 
         [Fact]
         public void NeverShowsThePasswordAsText() =>

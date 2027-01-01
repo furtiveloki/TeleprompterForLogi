@@ -9,16 +9,16 @@ namespace Loupedeck.TeleprompterForLogiPlugin.Tests
     // Mistakes here stop the plugin loading without an error message, so nothing else would catch them.
     public class PackageTests
     {
-        private static readonly String Root = Path.GetFullPath(Path.Combine(SourceFolder(), "..", ".."));
-        private static readonly String Manifest = File.ReadAllText(Path.Combine(Root, "src", "package", "metadata", "LoupedeckPackage.yaml"));
-        private static readonly XDocument Project = XDocument.Load(Path.Combine(Root, "src", "TeleprompterForLogiPlugin.csproj"));
+        private static readonly String Root = Path.GetFullPath(Path.Join(SourceFolder(), "..", ".."));
+        private static readonly String Manifest = File.ReadAllText(Path.Join(Root, "src", "package", "metadata", "LoupedeckPackage.yaml"));
+        private static readonly XDocument Project = XDocument.Load(Path.Join(Root, "src", "TeleprompterForLogiPlugin.csproj"));
 
         [Fact]
         public void NameMatchesTheProject() => Assert.Equal(ProjectValue("PluginShortName"), ManifestValue("name"));
 
         [Fact]
         public void PluginClassIsNamedAfterTheManifest() =>
-            Assert.True(File.Exists(Path.Combine(Root, "src", $"{ManifestValue("name")}Plugin.cs")));
+            Assert.True(File.Exists(Path.Join(Root, "src", $"{ManifestValue("name")}Plugin.cs")));
 
         [Fact]
         public void VersionMatchesTheProject()
@@ -42,7 +42,7 @@ namespace Loupedeck.TeleprompterForLogiPlugin.Tests
         }
 
         [Fact]
-        public void HasAnIcon() => Assert.True(File.Exists(Path.Combine(Root, "src", "package", "metadata", "Icon256x256.png")));
+        public void HasAnIcon() => Assert.True(File.Exists(Path.Join(Root, "src", "package", "metadata", "Icon256x256.png")));
 
         private static String ManifestValue(String key) =>
             Regex.Match(Manifest, $@"^{key}:[ \t]*(\S+)", RegexOptions.Multiline).Groups[1].Value;

@@ -11,7 +11,7 @@ namespace Loupedeck.TeleprompterForLogiPlugin.Obs
     internal sealed class ObsServerSettings
     {
         // ApplicationData is %AppData% on Windows and ~/Library/Application Support on macOS
-        public static readonly String DefaultPath = Path.Combine(
+        public static readonly String DefaultPath = Path.Join(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "obs-studio", "plugin_config", "obs-websocket", "config.json");
 
         private ObsServerSettings(Boolean enabled, Int32 port, String password)
@@ -62,7 +62,7 @@ namespace Loupedeck.TeleprompterForLogiPlugin.Obs
             if (root.GetBoolean("server_enabled") is not Boolean enabled
                 || root.GetNumber("server_port") is not Double port
                 || port is < 1 or > 65535
-                || port != Math.Floor(port))
+                || !Double.IsInteger(port))
             {
                 return null;
             }
