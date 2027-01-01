@@ -24,6 +24,7 @@
   -->
   <ItemGroup>
     <Compile Include="..\..\src\Helpers\**\*.cs" Link="Plugin\Helpers\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="..\..\src\Obs\**\*.cs" Link="Plugin\Obs\%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>
